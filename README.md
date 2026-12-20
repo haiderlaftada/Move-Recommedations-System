@@ -16,6 +16,8 @@ I built CineSense on top of a content-based movie recommender to answer a second
 
 The app keeps the original **Similar to** search and adds a personal **Recommended For You** row. Each action updates a local taste profile and reranks the catalog on the next Streamlit redraw. The movie vectors stay fixed, so you can see the effect of feedback without retraining a model.
 
+![Interstellar search results with five movie posters and Haider's profile](docs/images/discover.png)
+
 **Haider Lafta Dakhil** · Software Engineer · [Project credits](#credits)
 
 | Catalog | Recommendations | Local storage | Verification |
@@ -33,26 +35,21 @@ Install [Python 3.12](https://www.python.org/downloads/), extract the entire ZIP
 
 Open **[127.0.0.1:8501](http://127.0.0.1:8501)** if the browser stays closed. Keep the terminal open while using the app. Press **Ctrl+C** to stop it.
 
-> The first installation needs internet access. After setup, search and ranking run locally. The cards below are what you see without a TMDB key.
-
-![CineSense search with the Interstellar results and the user's profile](docs/images/discover.png)
+> The first installation needs internet access. After setup, search and ranking run locally. The demo posters shown here are bundled with CineSense.
 
 ## One click, five picks
 
-1. Enter a fresh **User ID** and leave the genre picker empty.
-2. Select **Interstellar**, press **Show Recommendation** and scroll to **Recommended For You**.
-3. Click ⭐ on **The Martian**. Compare the same row again.
+### Before you favorite a film
 
-![The personal ranking before and after a favorite. Apollo 13 moves from fifth to first while Silent Running moves from first to third.](docs/images/ranking.svg)
+Enter a new **User ID**, leave the genre picker empty and search for **Interstellar**. Press **Show Recommendation**. Scroll past **Similar to Interstellar** to **Recommended For You**. In this row, *The Martian* is second and *Apollo 13* is fifth.
 
-*The Martian* leaves the list because you've already marked it as a favorite. Its stronger signal gives more weight to similar films. *Moon* enters at number two. These are results from the bundled catalog with a fresh profile. A returning viewer can get a different order.
+![Before feedback, Silent Running leads and Apollo 13 ranks fifth](docs/images/before.png)
 
-<details>
-<summary><strong>See the app immediately after the click</strong></summary>
+### After you favorite The Martian
 
-![Personalized results and the Because You Favorited The Martian row](docs/images/feedback.png)
+Click ⭐ under **The Martian**. In the same row, **Apollo 13 moves from fifth to first** and **Moon enters at number two**. The app removes your new favorite from the list and uses it to rank the remaining films.
 
-</details>
+![After feedback, Apollo 13 leads, followed by Moon and Silent Running](docs/images/feedback.png)
 
 ### What each action changes
 
@@ -92,8 +89,7 @@ The profile uses up to 200 recent interactions. Each event loses half its influe
 | [src/movie_data.py](src/movie_data.py) | Catalog export and matrix alignment checks |
 | [tests](tests/) | Scoring tests and full app interactions using temporary databases |
 
-<details>
-<summary><strong>Rebuild the model from CSV files</strong></summary>
+### Rebuild the model from CSV files
 
 Run these commands from the project root in an activated Python 3.12 environment.
 
@@ -106,12 +102,9 @@ Run all cells in order. The notebook joins movies and credits by **TMDB ID** so 
 
 The last cell writes `artifacts/catalog.json.gz` and `artifacts/similarity.npz`. Keep these files together. Restart the app to reload them, then run `python -m pytest -q`.
 
-</details>
+### Optional TMDB key
 
-<details>
-<summary><strong>Enable TMDB posters</strong></summary>
-
-Set your own TMDB API key in the same terminal before launching. In Windows PowerShell, run
+CineSense includes 26 local posters. For other titles, it can load artwork online without a key. A genre card appears when artwork is unavailable. To use your own TMDB API key, set it in the terminal before launching. In Windows PowerShell, run
 
 ```powershell
 $env:TMDB_API_KEY = "YOUR_OWN_KEY"
@@ -124,19 +117,14 @@ On macOS or Linux, run
 TMDB_API_KEY="YOUR_OWN_KEY" bash run.sh
 ```
 
-Keep credentials out of version control. Poster URLs are cached for up to 24 hours. Without a key, CineSense uses local genre cards.
+Keep credentials out of version control. Poster URLs are cached for up to 24 hours.
 
-</details>
-
-<details>
-<summary><strong>Fix startup issues or try a clean profile</strong></summary>
+### Fix startup issues or try a clean profile
 
 - **Python missing** — Install Python 3.12, enable PATH during Windows setup and reopen the terminal.
 - **Missing or mismatched catalog** — Restore both files from the ZIP or rebuild them together.
 - **Fresh recommendations** — Enter an unused nickname. A nickname is a profile selector, so anyone using the same name on the same installation shares its history.
 - **Moving computers** — Copy the project without `.venv`. To keep personal history, privately transfer `artifacts/interactions.db` with the app stopped. Do not commit it.
-
-</details>
 
 ## Credits
 
